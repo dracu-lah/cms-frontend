@@ -106,8 +106,9 @@ export default function RouteSearch() {
   return (
     <>
       <Button
+        variant="outline"
         className={cn(
-          "relative h-9 border w-9 p-0 md:h-9 md:w-64 md:justify-start md:px-3 md:text-muted-foreground",
+          "relative h-9 w-9 p-0 md:h-9 md:w-64 md:justify-start md:px-3 text-muted-foreground",
           "bg-background/50 hover:bg-background/80 transition-colors",
         )}
         onClick={() => setOpen(true)}
