@@ -21,6 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { MoreHorizontal, Plus, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import SearchBar from "@/components/SearchBar";
 
 const mockUsers = [
   {
@@ -87,15 +88,11 @@ const UsersPage = () => {
 
       <div className="flex items-center space-x-2 py-4">
         <div className="relative flex-1 md:max-w-sm">
-          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-          <Input
-            placeholder="Search users..."
-            className="pl-8"
-          />
+          <SearchBar placeholder="Search Users.." />
         </div>
       </div>
 
-      <div className="rounded-md border bg-card">
+      <div>
         <Table>
           <TableHeader>
             <TableRow>
@@ -112,12 +109,16 @@ const UsersPage = () => {
                 <TableCell className="font-medium">
                   <div className="flex items-center space-x-3">
                     <Avatar className="h-8 w-8">
-                      <AvatarImage src={`https://avatar.vercel.sh/${user.email}`} />
+                      <AvatarImage
+                        src={`https://avatar.vercel.sh/${user.email}`}
+                      />
                       <AvatarFallback>{user.avatar}</AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col">
                       <span className="text-sm font-semibold">{user.name}</span>
-                      <span className="text-xs text-muted-foreground">{user.email}</span>
+                      <span className="text-xs text-muted-foreground">
+                        {user.email}
+                      </span>
                     </div>
                   </div>
                 </TableCell>
@@ -132,8 +133,8 @@ const UsersPage = () => {
                       user.status === "Active"
                         ? "default"
                         : user.status === "Inactive"
-                        ? "destructive"
-                        : "secondary"
+                          ? "destructive"
+                          : "secondary"
                     }
                   >
                     {user.status}
